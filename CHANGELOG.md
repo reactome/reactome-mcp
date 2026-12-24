@@ -26,6 +26,10 @@ All notable changes to this project are documented here. This project adheres to
 
   Two tests hold the pieces together: every registered tool belongs to exactly one group (an ungrouped tool could not be switched off, and nobody would find out until it was published somewhere it should not be), and the instructions name no `reactome_*` tool the instance did not register — checked for the full server and for a restricted one, over the whole text rather than just the category list, because the recommended-workflow prose names tools too and drifted exactly that way while this was being written.
 
+### Changed
+
+- **BREAKING: `reactome_export_fireworks` is now `reactome_export_overview`, and its link is `/exporter/voronoi/`.** Reactome's Fireworks overview is retired; the website shows the Voronoi overview, and the old `/exporter/fireworks/` address is being removed from the content service. The tool's link would have stopped working. GIF is no longer offered: the overview is not drawn as a GIF.
+
 ### Removed
 
 - ~~**BREAKING: all graph database access.**~~ Reverted before release — see *Graph database access, restored and off by default* above. The tools came back behind a gate that `getDriver()` enforces itself, rather than one each call site had to remember.

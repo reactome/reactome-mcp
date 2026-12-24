@@ -85,25 +85,25 @@ export function registerExportTools(server: McpServer) {
     }
   );
 
-  // Export fireworks (pathway overview)
+  // Export the species' pathway overview (the Voronoi map the website shows)
   server.tool(
-    "reactome_export_fireworks",
-    "Export the pathway overview (fireworks) diagram for a species.",
+    "reactome_export_overview",
+    "Export the pathway overview diagram for a species.",
     {
       species: nonEmptyString.optional().default("Homo sapiens").describe("Species name"),
       format: z
-        .enum(["png", "jpg", "svg", "gif"])
+        .enum(["png", "jpg", "svg"])
         .optional()
         .default("svg")
-        .describe("Image format"),
+        .describe("Image format (the overview has no GIF)"),
     },
     async ({ species, format }) => {
       // Species needs to be formatted as URL-safe string
       const speciesParam = species.replace(/\s+/g, "_");
-      const url = `${CONTENT_SERVICE_URL}/exporter/fireworks/${encodeURIComponent(speciesParam)}.${format}`;
+      const url = `${CONTENT_SERVICE_URL}/exporter/voronoi/${encodeURIComponent(speciesParam)}.${format}`;
 
       const lines = [
-        `## Pathway Overview (Fireworks) Export`,
+        `## Pathway Overview Export`,
         `**Species:** ${species}`,
         `**Format:** ${format}`,
         "",
