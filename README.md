@@ -391,7 +391,7 @@ Starts a local web UI with an MCP bridge for browser-based exploration.
 |------|-------------|
 | `reactome_export_diagram` | Export a pathway diagram as an image |
 | `reactome_export_reaction` | Export a reaction diagram as an image |
-| `reactome_export_fireworks` | Export the species pathway overview diagram |
+| `reactome_export_overview` | Export the species pathway overview diagram |
 | `reactome_export_sbgn` | Export to SBGN XML |
 | `reactome_export_sbml` | Export to SBML |
 | `reactome_export_pdf` | Export documentation to PDF |
