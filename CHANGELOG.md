@@ -26,10 +26,6 @@ All notable changes to this project are documented here. This project adheres to
 
   Two tests hold the pieces together: every registered tool belongs to exactly one group (an ungrouped tool could not be switched off, and nobody would find out until it was published somewhere it should not be), and the instructions name no `reactome_*` tool the instance did not register — checked for the full server and for a restricted one, over the whole text rather than just the category list, because the recommended-workflow prose names tools too and drifted exactly that way while this was being written.
 
-### Changed
-
-- **BREAKING: `reactome_export_fireworks` is now `reactome_export_overview`, and its link is `/exporter/voronoi/`.** Reactome's Fireworks overview is retired; the website shows the Voronoi overview, and the old `/exporter/fireworks/` address is being removed from the content service. The tool's link would have stopped working. GIF is no longer offered: the overview is not drawn as a GIF.
-
 ### Removed
 
 - ~~**BREAKING: all graph database access.**~~ Reverted before release — see *Graph database access, restored and off by default* above. The tools came back behind a gate that `getDriver()` enforces itself, rather than one each call site had to remember.
@@ -72,6 +68,7 @@ All notable changes to this project are documented here. This project adheres to
 - **`nonEmptyString`** (`src/schemas.ts`), shared by 83 argument schemas. Blank and whitespace-only arguments are rejected at the schema instead of reaching the service as a confusing 404 or a request for everything. Keeps the 2048-character cap added in 1.3.0. **Also from #5 by [@adidev001](https://github.com/adidev001).**
 
 ### Changed
+- **BREAKING: `reactome_export_fireworks` is now `reactome_export_overview`, and its link is `/exporter/voronoi/`.** Reactome's Fireworks overview is retired; the website shows the Voronoi overview, and the content service is removing the old `/exporter/fireworks/` address (it redirected to `/exporter/voronoi/` until then), so the tool's link would have stopped working. GIF is no longer offered: the content service does not draw the overview as a GIF and answers 400.
 - **zod 4**, **neo4j-driver 6**, **vitest 5**, **@types/node 26**. `z.record(v)` now requires an explicit key type; that was the only breaking change reaching this code.
 - CI now runs lint, format check, typecheck, **build** and coverage. The build had never run in CI.
 - **The test harness now runs zod validation.** `fake.invoke()` called handlers with raw arguments, so schemas never ran: defaults never materialised and invalid input was never rejected. No test had ever exercised the `nonEmptyString` validation, and a test could pass while the real server requested `/data/eventsHierarchy/undefined`.
